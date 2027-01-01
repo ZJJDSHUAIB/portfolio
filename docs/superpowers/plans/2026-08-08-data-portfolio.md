@@ -1,5 +1,8 @@
 # 数据运营作品集实施计划
 
+> **历史文档**:本文是早期实施计划(当时范围为 1 个主页 + 2 个作品)。当前仓库结构、作品数量与发布方式已更新,请以 `README.md` 与线上页面为准。本文仅作过程记录。
+
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 制作一份数据运营求职作品集(1 主页 + 2 作品),证明"把数据变成可落地的运营决策"能力。

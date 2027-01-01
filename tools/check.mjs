@@ -98,11 +98,43 @@ for (const page of pages) {
   }
   if (/style="/.test(html)) fail(`${page} still contains inline styles`);
 
+  const currentCount = [...html.matchAll(/aria-current="page"/g)].length;
+  if (page === '404.html') {
+    if (currentCount !== 0) fail(`${page} should not mark a nav item as current`);
+  } else if (currentCount !== 1) {
+    fail(`${page} must contain exactly one aria-current="page" (found ${currentCount})`);
+  }
+
   for (const ref of collectRefs(html)) {
+    if (ref.startsWith('/css/') || ref.startsWith('/js/') || ref.startsWith('/works/')) {
+      fail(`${page} uses a root-absolute asset path that would break /portfolio/: ${ref}`);
+    }
     const resolved = resolveRef(page, ref);
     if (!resolved) continue;
     if (!exists(resolved)) fail(`${page} has broken reference: ${ref} -> ${resolved}`);
   }
+}
+
+const workPages = [
+  'works/pubg.html',
+  'works/retention.html',
+  'works/olist.html',
+  'works/ops-plan.html',
+  'works/delta.html',
+];
+let tableCount = 0;
+for (const page of workPages) {
+  const html = read(page);
+  tableCount += [...html.matchAll(/<table\b/g)].length;
+  const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+  for (const img of images) {
+    if (!/\sloading="lazy"/.test(img)) {
+      fail(`${page} has a below-the-fold chart without loading="lazy": ${img}`);
+    }
+  }
+}
+if (tableCount !== 19) {
+  fail(`Expected 19 data tables across the 5 work pages, found ${tableCount}`);
 }
 
 const manifest = JSON.parse(read('tools/content-manifest.json'));
@@ -120,8 +152,8 @@ for (const [page, original] of Object.entries(manifest.originalVisible)) {
   for (const token of originalTokens) {
     if (!current.includes(token) && !missing.includes(token)) missing.push(token);
   }
-  // Allow a small number of chrome-only tokens (nav labels) to change wording,
-  // but body copy tokens must remain.
+  // Allow numbering/chrome tokens to change after the site-wide work-number unification.
+  // Remaining body copy tokens must still be present.
   const allowedChrome = new Set([
     '作品一',
     '作品二',
@@ -136,6 +168,11 @@ for (const [page, original] of Object.entries(manifest.originalVisible)) {
     'PUBG',
     '电商生命周期',
     '三角洲拆解',
+    '核心项目',
+    '03',
+    '作品二先建立框架,作品一在同一套框架上做游戏场景落地。',
+    '这是作品二的核心产出——一套可复用的用户分析框架。',
+    '作品一(游戏)和作品二(电商)用同一套方法论落地,证明可迁移性。',
   ]);
   const unexpected = missing.filter((token) => !allowedChrome.has(token));
   if (unexpected.length) {

@@ -348,7 +348,7 @@
     font-size: var(--text-body-sm-size);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
 }
-.method-step .step-body h4 {
+.method-step .step-body h3 {
     font-family: var(--font-display);
     color: var(--color-text-primary);
     margin-bottom: var(--space-1);

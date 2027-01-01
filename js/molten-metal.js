@@ -1,7 +1,7 @@
 /**
  * MoltenMetal —— ES Module 版熔岩金属 WebGL 背景
  * =================================================
- * 依赖 ogl(通过 importmap 引入)。
+ * 依赖本地 vendored ogl 模块,通过相对路径直接导入。
  *
  * 用法:
  *   import { MoltenMetal } from './js/molten-metal.js';
@@ -330,12 +330,14 @@ export class MoltenMetal {
     this.ro.disconnect();
     this.io.disconnect();
     document.removeEventListener('visibilitychange', this.onVisibility);
-    this.container.removeEventListener('mousemove', this.handleMouseMove);
-    this.container.removeEventListener('mouseleave', this.handleMouseLeave);
     try {
       const canvas = this.renderer.gl.canvas;
-      if (canvas && this.canvasHost.contains(canvas)) {
-        this.canvasHost.removeChild(canvas);
+      if (canvas) {
+        canvas.removeEventListener('mousemove', this.handleMouseMove);
+        canvas.removeEventListener('mouseleave', this.handleMouseLeave);
+        if (this.canvasHost.contains(canvas)) {
+          this.canvasHost.removeChild(canvas);
+        }
       }
     } catch (e) {}
     try {
