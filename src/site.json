@@ -1,0 +1,15 @@
+{
+  "lang": "zh-CN",
+  "siteName": "张君杰 · 数据运营作品集",
+  "author": "张君杰",
+  "baseUrl": "https://zjjdshuaib.github.io/portfolio/",
+  "themeColor": "#0A0B0F",
+  "nav": [
+    { "id": "home", "href": "index.html", "label": "首页" },
+    { "id": "pubg", "href": "works/pubg.html", "label": "作品一 · 行为分层" },
+    { "id": "retention", "href": "works/retention.html", "label": "作品二 · 留存分析" },
+    { "id": "olist", "href": "works/olist.html", "label": "作品三 · 生命周期" },
+    { "id": "ops-plan", "href": "works/ops-plan.html", "label": "作品四 · 运营方案" },
+    { "id": "delta", "href": "works/delta.html", "label": "作品五 · 三角洲" }
+  ]
+}

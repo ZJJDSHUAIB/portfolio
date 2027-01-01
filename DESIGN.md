@@ -11,7 +11,7 @@ colors:
   border-strong: "#3A3D4A"
   on-surface: "#F2F4F8"
   on-surface-muted: "#9AA0AE"
-  on-surface-faint: "#5C6170"
+  on-surface-faint: "#8B91A1"
   primary: "#5B6BFF"
   primary-hover: "#7886FF"
   primary-pressed: "#4A59E6"
@@ -246,7 +246,7 @@ Halo's palette is intentionally tight. The neutral spine is a single near-black 
 | `border-strong` | `#3A3D4A` | Inputs, secondary buttons, emphasised dividers |
 | `on-surface` | `#F2F4F8` | Headlines, body, and primary foreground |
 | `on-surface-muted` | `#9AA0AE` | Secondary text, labels, inactive controls |
-| `on-surface-faint` | `#5C6170` | Helper text, placeholders, captions |
+| `on-surface-faint` | `#8B91A1` | Helper text, placeholders, captions |
 | `primary` | `#5B6BFF` | Primary action, focus ring base, brand accent |
 | `success` | `#2BE08C` | Positive metrics, confirmation, "up" trends |
 | `warning` | `#F5D547` | Caution, attention, editorial highlight |

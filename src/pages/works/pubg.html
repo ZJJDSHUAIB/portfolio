@@ -1,0 +1,417 @@
+<!--
+title: 作品一 · PUBG 用户行为分层与运营机会识别
+description: PUBG 用户对局行为分层与运营机会识别：444 万条对局记录、5 类玩家模型与阈值敏感性验证。
+heroEyebrow: 作品 01 · 游戏向
+heroTitle: PUBG 用户对局行为分层与运营机会识别
+heroSubtitle: 作为数据运营,回答:不同对局行为模式的玩家各有什么特征?哪些行为群体值得运营关注?如何识别和引导?
+color1: #5B6BFF
+color2: #FF3A5C
+color3: #F2F4F8
+footer: 张君杰 · 数据运营作品集 · 作品一 · 数据源:Kaggle PUBG
+-->
+<!-- KPI: stat-tile -->
+  <div class="grid-4 kpi-grid" role="group" aria-label="关键指标">
+    <div class="stat-tile" data-tone="info">
+      <div class="stat-head"><span class="stat-eyebrow">玩家对局记录</span></div>
+      <div class="stat-value">444万</div>
+      <div class="stat-foot">原始数据</div>
+    </div>
+    <div class="stat-tile" data-tone="success">
+      <div class="stat-head"><span class="stat-eyebrow">四排模式数据</span></div>
+      <div class="stat-value">175万</div>
+      <div class="stat-foot">聚焦主流模式</div>
+    </div>
+    <div class="stat-tile" data-tone="warning">
+      <div class="stat-head"><span class="stat-eyebrow">玩家分层模型</span></div>
+      <div class="stat-value">5类</div>
+      <div class="stat-foot">伤害 × 名次</div>
+    </div>
+    <div class="stat-tile" data-tone="danger">
+      <div class="stat-head"><span class="stat-eyebrow">一局 0 击杀玩家</span></div>
+      <div class="stat-value">56.8%</div>
+      <div class="stat-foot">幂律分布特征</div>
+    </div>
+  </div>
+
+  <!-- ① 项目背景 -->
+  <section class="chart-card">
+    <h2>① 项目背景</h2>
+    <p>玩家分层是游戏运营的核心动作。本作品用 PUBG 玩家对局行为数据,回答三个运营问题:</p>
+    <ul>
+      <li><strong>不同行为模式的玩家各有什么特征?</strong> —— 建立用户行为分层模型</li>
+      <li><strong>哪些行为与留存/流失风险相关?</strong> —— 识别值得运营干预的行为特征</li>
+      <li><strong>如何识别和培养?</strong> —— 输出可落地的运营方案</li>
+    </ul>
+  </section>
+
+  <!-- ② 数据与方法 -->
+  <section class="chart-card">
+    <h2>② 数据与方法</h2>
+    <p><strong>数据源</strong>:Kaggle PUBG 官方比赛数据,444 万条玩家对局行为记录,29 个字段。</p>
+    <p><strong>聚焦策略</strong>:全量清洗后聚焦 <strong>四排第一人称</strong>(占全量 39.8%,最主流模式,最有代表性)。</p>
+    <div class="table-wrap">
+<table class="data-table">
+  <thead>
+    <tr>
+      <th scope="col">分析维度</th>
+      <th scope="col">使用的关键字段</th>
+      <th scope="col">业务含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>战斗能力</td>
+      <td>造成伤害 / 击杀数</td>
+      <td>玩家"投入"与"潜力"</td>
+    </tr>
+    <tr>
+      <td>生存能力</td>
+      <td>完赛名次 / 步行距离</td>
+      <td>玩家"存活"与"留存"</td>
+    </tr>
+    <tr>
+      <td>资源行为</td>
+      <td>捡武器数 / 能量道具</td>
+      <td>玩家的"成长空间"</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+  </section>
+
+  <!-- ③ 关键发现:幂律分布 -->
+  <section class="chart-card">
+    <h2>③ 关键发现:击杀数的"幂律分布"</h2>
+    <p>玩家击杀数呈典型的 <strong>长尾分布</strong> —— <span class="highlight">56.8% 的玩家一局 0 击杀</span>,极少数高手贡献绝大部分击杀。</p>
+    <img src="../assets/01_kill_distribution_dark.png" alt="PUBG 玩家击杀数分布图，显示超过一半玩家一局 0 击杀" width="1485" height="735" loading="lazy" decoding="async">
+    <div class="action-plan">
+      <div class="plan-title">运营洞察</div>
+      <ul>
+        <li><strong>多数玩家不是高手</strong> —— 运营要服务的重点,是占 56.8% 的"0 击杀"群体,而非少数高手</li>
+        <li>击杀数是"结果",不能只看它 —— 用"伤害"更能提前发现"有投入但没结果"的潜力玩家</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ③.5 关键代码 -->
+  <section class="chart-card">
+    <h2>③ 附:关键分析代码 —— 幂律分布验证</h2>
+    <pre class="code-block"><span class="cm"># 击杀数分布:验证"幂律分布"假设</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="fn">kill_dist</span> = 四排[<span class="str">'击杀数'</span>].value_counts().sort_index()
+零杀占比 = (四排[<span class="str">'击杀数'</span>] == <span class="num">0</span>).mean()
+<span class="fn">print</span>(<span class="str">f"0 击杀玩家占比: {零杀占比:.1%}"</span>)
+<span class="cm"># 输出: 0 击杀玩家占比: 56.8%</span>
+<span class="cm"># → 超过一半玩家一局 0 杀, 呈典型幂律分布(长尾)</span></pre>
+    <div class="code-block-title">核心代码片段 · 完整脚本见 GitHub</div>
+  </section>
+
+  <!-- ④ 用户行为分层 -->
+  <section class="chart-card">
+    <h2>④ 用户行为分层模型</h2>
+    <p>用 <strong>战斗维度(造成伤害)</strong> × <strong>生存维度(完赛名次)</strong> 交叉,建立 5 类玩家分层。为什么用"伤害"而非"击杀"?——击杀是结果,伤害是投入,用投入更能提前识别"有潜力但没结果"的玩家。</p>
+    <img src="../assets/02_segment_share_dark.png" alt="五类玩家分层占比图" width="1485" height="735" loading="lazy" decoding="async">
+    <div class="table-wrap">
+<table class="data-table">
+  <thead>
+    <tr>
+      <th scope="col">玩家分层</th>
+      <th scope="col">占比</th>
+      <th scope="col">画像</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>核心高手(全能)</td>
+      <td>17.9%</td>
+      <td>高伤害 + 高存活,顶尖玩家</td>
+    </tr>
+    <tr>
+      <td>潜力型(成长中)</td>
+      <td>57.1%</td>
+      <td>中坚主体,有成长空间</td>
+    </tr>
+    <tr>
+      <td>战斗型(有天赋但存活差)</td>
+      <td>3.6%</td>
+      <td>高伤害但存活差,有潜力但莽</td>
+    </tr>
+    <tr>
+      <td>生存型(苟活无输出)</td>
+      <td>6.8%</td>
+      <td>在线久但无输出,苟活玩家</td>
+    </tr>
+    <tr>
+      <td>双弱型(流失风险)</td>
+      <td>14.6%</td>
+      <td>0伤害 + 存活差,最需挽留</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <pre class="code-block"><span class="cm"># 用户行为分层:战斗维度(伤害) × 生存维度(名次)</span>
+<span class="cm"># 用"伤害"而非"击杀",因为伤害是投入,更能提前识别有潜力但没结果的人</span>
+高伤害 = 四排[<span class="str">'造成伤害'</span>] &gt;= 四排[<span class="str">'造成伤害'</span>].quantile(<span class="num">0.75</span>)
+零伤害 = 四排[<span class="str">'造成伤害'</span>] == <span class="num">0</span>
+高名次 = 四排[<span class="str">'完赛名次'</span>] &gt;= <span class="num">0.5</span>
+低名次 = 四排[<span class="str">'完赛名次'</span>] &lt; <span class="num">0.3</span>
+
+四排[<span class="str">'最终分层'</span>] = <span class="str">'潜力型(成长中)'</span>
+四排.loc[高伤害 &amp; 高名次, <span class="str">'最终分层'</span>] = <span class="str">'核心高手(全能)'</span>
+四排.loc[高伤害 &amp; 低名次, <span class="str">'最终分层'</span>] = <span class="str">'战斗型(有天赋但存活差)'</span>
+四排.loc[零伤害 &amp; 高名次, <span class="str">'最终分层'</span>] = <span class="str">'生存型(苟活无输出)'</span>
+四排.loc[零伤害 &amp; 低名次, <span class="str">'最终分层'</span>] = <span class="str">'双弱型(流失风险)'</span>
+
+<span class="fn">print</span>(四排[<span class="str">'最终分层'</span>].value_counts(normalize=<span class="kw">True</span>).round(<span class="num">3</span>))</pre>
+    <div class="code-block-title">核心代码片段 · 分层模型逻辑</div>
+  </section>
+
+  <!-- ⑤ 分层验证 -->
+  <section class="chart-card">
+    <h2>⑤ 分层验证:每类玩家特征是否"名副其实"</h2>
+    <p>验证每类的核心指标是否符合预期画像,确保分层稳健。</p>
+    <img src="../assets/03_segment_features_dark.png" alt="各玩家分层在伤害、名次、步行距离等指标上的特征对比图" width="2369" height="696" loading="lazy" decoding="async">
+    <div class="table-wrap">
+<table class="data-table">
+  <thead>
+    <tr>
+      <th scope="col">玩家分层</th>
+      <th scope="col">造成伤害</th>
+      <th scope="col">完赛名次</th>
+      <th scope="col">步行距离</th>
+      <th scope="col">击杀数</th>
+      <th scope="col">捡武器数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>双弱型</td>
+      <td>0</td>
+      <td>0.1</td>
+      <td>81.5</td>
+      <td>0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <td>战斗型</td>
+      <td>239</td>
+      <td>0.2</td>
+      <td>198</td>
+      <td>2</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <td>潜力型</td>
+      <td>88.9</td>
+      <td>0.4</td>
+      <td>619</td>
+      <td>0</td>
+      <td>3.0</td>
+    </tr>
+    <tr>
+      <td>生存型</td>
+      <td>0</td>
+      <td>0.7</td>
+      <td>1796</td>
+      <td>0</td>
+      <td>4.0</td>
+    </tr>
+    <tr>
+      <td>核心高手</td>
+      <td>329</td>
+      <td>0.8</td>
+      <td>2560</td>
+      <td>3</td>
+      <td>5.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="action-plan">
+      <div class="plan-title">验证结论</div>
+      <ul>
+        <li><strong>步行距离</strong> 完美区分各层:核心高手 2560m vs 双弱型 81m —— 验证"步行距离=生存能力"</li>
+        <li><strong>造成伤害</strong> 区分战斗能力:核心高手 329 vs 双弱型 0 —— 验证"伤害=战斗投入"</li>
+        <li>每类玩家特征鲜明、无重叠,分层模型稳健</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑤.5 阈值敏感性验证 -->
+  <section class="chart-card">
+    <h2>⑤ 附:分层阈值敏感性验证</h2>
+    <p>分层依赖"高伤害"阈值(默认 P75)。为验证模型稳健性,测试 P60/P75/P90 三个阈值下,5 类玩家占比是否稳定。</p>
+    <img src="../assets/04_sensitivity.png" alt="分层阈值在 P60、P75、P90 下的敏感性验证图" width="1633" height="807" loading="lazy" decoding="async">
+    <div class="table-wrap">
+<table class="data-table">
+  <thead>
+    <tr>
+      <th scope="col">阈值</th>
+      <th scope="col">核心高手</th>
+      <th scope="col">战斗型</th>
+      <th scope="col">潜力型</th>
+      <th scope="col">双弱型</th>
+      <th scope="col">生存型</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P60</td>
+      <td>25.7%</td>
+      <td>8.0%</td>
+      <td>44.9%</td>
+      <td>14.6%</td>
+      <td>6.8%</td>
+    </tr>
+    <tr>
+      <td>P75</td>
+      <td>17.9%</td>
+      <td>3.6%</td>
+      <td>57.1%</td>
+      <td>14.6%</td>
+      <td>6.8%</td>
+    </tr>
+    <tr>
+      <td>P90</td>
+      <td>8.6%</td>
+      <td>0.5%</td>
+      <td>69.5%</td>
+      <td>14.6%</td>
+      <td>6.8%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="action-plan">
+      <div class="plan-title">敏感性结论</div>
+      <ul>
+        <li><strong>双弱型(14.6%)和生存型(6.8%)完全稳定</strong> —— 不依赖阈值,是最稳健的分层结论</li>
+        <li><strong>核心高手+战斗型随阈值变化</strong>(33.7%→9.1%)——"高伤害"定义越严,精英占比越小,符合预期</li>
+        <li><strong>解读时区分稳健与敏感结论</strong>:双弱型/生存型占比稳健可靠;"流失风险"为运营假设,需纵向数据验证;精英型占比随阈值变化,需结合阈值解读</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑥ 深度洞察:落地成盒 -->
+  <section class="chart-card">
+    <h2>⑥ 深度洞察:名次为 0 的低参与行为群体</h2>
+    <p>审计发现 <span class="highlight">5.9% 的玩家完赛名次 = 0</span>。经核实非数据异常,而是表现出明显的<strong>早期低参与行为</strong>特征:</p>
+    <div class="table-wrap">
+<table class="data-table">
+  <thead>
+    <tr>
+      <th scope="col">指标</th>
+      <th scope="col">数值</th>
+      <th scope="col">解读</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>平均步行距离</td>
+      <td>45 米</td>
+      <td>对局中几乎未移动(低参与信号)</td>
+    </tr>
+    <tr>
+      <td>对局时长字段</td>
+      <td>1560 秒</td>
+      <td>此为<strong>整局时长</strong>,非玩家存活时间;结合步行45米判断玩家早期出局</td>
+    </tr>
+    <tr>
+      <td>平均击杀</td>
+      <td>0.1</td>
+      <td>对局内基本无战斗参与</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="action-plan">
+      <div class="plan-title">运营假设(非已证实结论)</div>
+      <p>这批玩家表现出<strong>低战斗、低移动、低参与</strong>特征,体验上缺乏正反馈。<strong>运营假设:该群体可能存在较高流失风险。</strong>由于公开数据缺乏后续登录记录,本项目<strong>无法直接验证其真实流失</strong>,流失结论需产品侧纵向数据进一步确认。</p>
+    </div>
+    <pre class="code-block"><span class="cm"># 数据审计:名次=0 是异常数据还是真实信号?</span>
+<span class="cm"># 用"真实存活痕迹"(步行距离)判断,而非只看名次字段</span>
+零名次 = 四排[四排[<span class="str">'完赛名次'</span>] == <span class="num">0</span>]
+<span class="fn">print</span>(<span class="str">f"名次=0 玩家: {len(零名次):,} 人"</span>)
+<span class="fn">print</span>(<span class="str">f"  平均步行距离: {零名次['步行距离'].mean():.0f} 米"</span>)  <span class="cm"># 45米 → 落地即死</span>
+<span class="fn">print</span>(<span class="str">f"  平均对局时长: {零名次['对局时长(秒)'].mean():.0f} 秒"</span>)  <span class="cm"># 1560秒 → 整局时长</span>
+<span class="cm"># → 步行45米=开局落地即死, 是真实的"落地成盒"群体, 非异常数据</span></pre>
+    <div class="code-block-title">核心代码片段 · 数据审计逻辑</div>
+  </section>
+
+  <!-- ⑦ 运营落地方案 -->
+  <section class="chart-card">
+    <h2>⑦ 运营落地方案</h2>
+    <p>基于数据洞察,为每类玩家设计差异化的运营策略。</p>
+
+    <div class="action-plan">
+      <div class="plan-title">双弱型(流失风险)14.6% —— 新手保护</div>
+      <ul>
+        <li><strong>新手保护匹配</strong>:前几局安排 AI/人机,给首次击杀的正反馈</li>
+        <li><strong>落地引导</strong>:新手教学提示跳野外人少区域,避免热门点被秒</li>
+        <li><strong>战斗教学</strong>:靶场/训练场,建立战斗自信</li>
+        <li><strong>匹配优化</strong>:让落地成盒玩家匹配水平相近者</li>
+      </ul>
+    </div>
+
+    <div class="action-plan">
+      <div class="plan-title">生存型(苟活无输出)6.8% —— 激励参与战斗</div>
+      <ul>
+        <li><strong>战斗任务激励</strong>:战斗任务、伤害成就奖励</li>
+        <li><strong>伤害统计展示</strong>:让玩家看到自己的战斗贡献</li>
+        <li><strong>资源收集引导</strong>:把"苟"转化为"积累"的成就感</li>
+      </ul>
+    </div>
+
+    <div class="action-plan">
+      <div class="plan-title">战斗型(有天赋但存活差)3.6% —— 潜力引导</div>
+      <ul>
+        <li><strong>跑圈教学</strong>:提示占点时机、毒圈推进节奏</li>
+        <li><strong>生存技巧引导</strong>:让战斗天赋转化为名次</li>
+        <li><strong>潜力识别</strong>:标记为"高潜力玩家"重点培养</li>
+      </ul>
+    </div>
+
+    <div class="action-plan">
+      <div class="plan-title">潜力型(成长中)57.1% —— 保持活跃</div>
+      <ul>
+        <li><strong>常规活跃活动</strong>:保持在线粘性</li>
+        <li><strong>成长激励</strong>:段位晋升、累计击杀里程碑</li>
+      </ul>
+    </div>
+
+    <div class="action-plan">
+      <div class="plan-title">核心高手(全能)17.9% —— 竞技与内容</div>
+      <ul>
+        <li><strong>竞技激励</strong>:段位/天梯、大神身份标识</li>
+        <li><strong>内容产出</strong>:邀请做教学/直播/攻略</li>
+        <li><strong>社区 KOL 培养</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑧ 方法总结 -->
+  <section class="chart-card">
+    <h2>⑧ 分析闭环总结</h2>
+    <p>本作品完整走通了数据运营的分析闭环:</p>
+    <div class="method-step">
+      <div class="step-num">1</div>
+      <div class="step-body"><h3>读数据 + 清洗</h3><p>处理异常值、统一列名,从 444 万行聚焦到 175 万行四排数据</p></div>
+    </div>
+    <div class="method-step">
+      <div class="step-num">2</div>
+      <div class="step-body"><h3>洞察分布</h3><p>发现击杀数幂律分布、名次均匀分布</p></div>
+    </div>
+    <div class="method-step">
+      <div class="step-num">3</div>
+      <div class="step-body"><h3>建立分层</h3><p>用伤害×名次双维度建立 5 类玩家模型</p></div>
+    </div>
+    <div class="method-step">
+      <div class="step-num">4</div>
+      <div class="step-body"><h3>验证与审计</h3><p>验证分层特征稳健性,识别低参与行为群体并提出流失风险假设</p></div>
+    </div>
+    <div class="method-step">
+      <div class="step-num">5</div>
+      <div class="step-body"><h3>输出方案</h3><p>每类玩家给差异化运营策略,数据支撑每条动作</p></div>
+    </div>
+  </section>

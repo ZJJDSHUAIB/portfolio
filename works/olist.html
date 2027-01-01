@@ -1,291 +1,463 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品二 · 电商用户生命周期与付费分析</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/system.css">
-<link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品三 · 电商用户生命周期与付费分析</title>
+  <meta name="description" content="Olist 电商用户生命周期与付费分析：长尾复购、高价值单次客户识别与可迁移的用户分析方法论。">
+  <meta name="author" content="张君杰">
+  <meta name="theme-color" content="#0A0B0F">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://zjjdshuaib.github.io/portfolio/works/olist.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="作品三 · 电商用户生命周期与付费分析">
+  <meta property="og:description" content="Olist 电商用户生命周期与付费分析：长尾复购、高价值单次客户识别与可迁移的用户分析方法论。">
+  <meta property="og:url" content="https://zjjdshuaib.github.io/portfolio/works/olist.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="作品三 · 电商用户生命周期与付费分析">
+  <meta name="twitter:description" content="Olist 电商用户生命周期与付费分析：长尾复购、高价值单次客户识别与可迁移的用户分析方法论。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/system.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
-<!-- 导航 -->
-<nav class="nav container">
-  <a class="nav-brand" href="../index.html">
-    <span class="nav-brand-mark"></span>
-    张君杰 · 数据运营作品集
-  </a>
-  <div class="nav-links">
-    <a class="nav-link" href="../index.html">首页</a>
-    <a class="nav-link" href="pubg.html">作品一 · 行为分层</a>
-    <a class="nav-link" href="retention.html">作品二 · 留存分析</a>
-    <a class="nav-link" href="olist.html" aria-current="page">作品三 · 生命周期</a>
-    <a class="nav-link" href="ops-plan.html">作品四 · 运营方案</a>
-    <a class="nav-link" href="delta.html">作品五 · 三角洲</a>
-  </div>
-</nav>
-
-<!-- Hero(带 MoltenMetal 背景) -->
-<header class="hero molten-hero" data-color1="#5B6BFF" data-color2="#2BE08C" data-color3="#F2F4F8" data-opacity="1.0">
-  <div class="molten-canvas-layer"></div>
-  <div class="container">
-    <p class="eyebrow" style="margin-bottom:16px;">作品 02 · 通用向</p>
-    <h1>电商用户生命周期与付费分析</h1>
-    <p class="subtitle">建立"用户分层 → 生命周期 → 付费价值"通用方法论框架,可迁移到游戏等任何产品。</p>
-  </div>
-</header>
-
-<div class="container">
-
-  <!-- KPI: stat-tile -->
-  <div class="grid-4" style="margin:var(--space-8) 0;">
-    <div class="stat-tile" data-tone="info">
-      <div class="stat-head"><span class="stat-eyebrow">有效订单</span></div>
-      <div class="stat-value">9.9万</div>
-      <div class="stat-foot">巴西电商订单</div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header" aria-label="网站页头">
+    <div class="nav container">
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-brand-mark" aria-hidden="true"></span>
+        <span class="nav-brand-text">张君杰 · 数据运营作品集</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden">打开导航菜单</span>
+      </button>
+      <nav class="nav-links" id="site-nav" aria-label="作品集导航">
+        <a class="nav-link" href="../index.html">首页</a>
+        <a class="nav-link" href="pubg.html">作品一 · 行为分层</a>
+        <a class="nav-link" href="retention.html">作品二 · 留存分析</a>
+        <a class="nav-link" href="olist.html" aria-current="page">作品三 · 生命周期</a>
+        <a class="nav-link" href="ops-plan.html">作品四 · 运营方案</a>
+        <a class="nav-link" href="delta.html">作品五 · 三角洲</a>
+      </nav>
     </div>
-    <div class="stat-tile" data-tone="success">
-      <div class="stat-head"><span class="stat-eyebrow">真实客户</span></div>
-      <div class="stat-value">9.6万</div>
-      <div class="stat-foot">customer_unique_id</div>
-    </div>
-    <div class="stat-tile" data-tone="warning">
-      <div class="stat-head"><span class="stat-eyebrow">只买1单客户</span></div>
-      <div class="stat-value">96.9%</div>
-      <div class="stat-foot">长尾分布</div>
-    </div>
-    <div class="stat-tile" data-tone="danger">
-      <div class="stat-head"><span class="stat-eyebrow">复购价值倍数</span></div>
-      <div class="stat-value">1.95x</div>
-      <div class="stat-foot">复购 vs 单次消费</div>
-    </div>
-  </div>
-
-  <!-- ① 项目背景与定位 -->
-  <section class="chart-card">
-    <h2>① 项目背景与定位</h2>
-    <p>本作品是作品一(游戏向)的<strong>方法论基石</strong>。它的价值不是"分析电商",而是建立一套<strong>通用的用户分析框架</strong>,证明我可以把同样的方法迁移到任何产品——包括游戏。</p>
-    <div class="action-plan">
-      <div class="plan-title">与作品一的关系</div>
-      <p>作品二先建立框架,作品一在同一套框架上做游戏场景落地。<strong>"我有一套通用的用户分析框架,能迁移到任何产品"</strong> —— 这是数据运营的核心能力。</p>
+  </header>
+  <section class="hero molten-hero" aria-labelledby="page-title" data-color1="#5B6BFF" data-color2="#2BE08C" data-color3="#F2F4F8" data-opacity="1.0">
+    <div class="molten-canvas-layer" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow">作品 03 · 通用向</p>
+      <h1 id="page-title">电商用户生命周期与付费分析</h1>
+      <p class="subtitle">建立"用户分层 → 生命周期 → 付费价值"通用方法论框架,可迁移到游戏等任何产品。</p>
     </div>
   </section>
+  <main id="main" class="container page-main" tabindex="-1">
+    <!-- KPI: stat-tile -->
+      <div class="grid-4 kpi-grid" role="group" aria-label="关键指标">
+        <div class="stat-tile" data-tone="info">
+          <div class="stat-head"><span class="stat-eyebrow">有效订单</span></div>
+          <div class="stat-value">9.9万</div>
+          <div class="stat-foot">巴西电商订单</div>
+        </div>
+        <div class="stat-tile" data-tone="success">
+          <div class="stat-head"><span class="stat-eyebrow">真实客户</span></div>
+          <div class="stat-value">9.6万</div>
+          <div class="stat-foot">customer_unique_id</div>
+        </div>
+        <div class="stat-tile" data-tone="warning">
+          <div class="stat-head"><span class="stat-eyebrow">只买1单客户</span></div>
+          <div class="stat-value">96.9%</div>
+          <div class="stat-foot">长尾分布</div>
+        </div>
+        <div class="stat-tile" data-tone="danger">
+          <div class="stat-head"><span class="stat-eyebrow">复购价值倍数</span></div>
+          <div class="stat-value">1.95x</div>
+          <div class="stat-foot">复购 vs 单次消费</div>
+        </div>
+      </div>
 
-  <!-- ② 数据与方法 -->
-  <section class="chart-card">
-    <h2>② 数据与方法</h2>
-    <p><strong>数据源</strong>:Olist 巴西电商公开数据集,约 9.9 万订单,含订单/客户/支付/评价/品类等 9 张表。</p>
+      <!-- ① 项目背景与定位 -->
+      <section class="chart-card">
+        <h2>① 项目背景与定位</h2>
+        <p>本作品是作品一(游戏向)的<strong>方法论基石</strong>。它的价值不是"分析电商",而是建立一套<strong>通用的用户分析框架</strong>,证明我可以把同样的方法迁移到任何产品——包括游戏。</p>
+        <div class="action-plan">
+          <div class="plan-title">与作品一的关系</div>
+          <p>作品三先建立框架,作品一在同一套框架上做游戏场景落地。<strong>"我有一套通用的用户分析框架,能迁移到任何产品"</strong> —— 这是数据运营的核心能力。</p>
+        </div>
+      </section>
+
+      <!-- ② 数据与方法 -->
+      <section class="chart-card">
+        <h2>② 数据与方法</h2>
+        <p><strong>数据源</strong>:Olist 巴西电商公开数据集,约 9.9 万订单,含订单/客户/支付/评价/品类等 9 张表。</p>
+        <div class="table-wrap">
     <table class="data-table">
-      <tr><th>数据表</th><th>规模</th><th>用途</th></tr>
-      <tr><td>orders(订单)</td><td>9.9 万</td><td>下单时间、状态</td></tr>
-      <tr><td>customers(客户)</td><td>9.9 万</td><td>客户唯一标识、地区</td></tr>
-      <tr><td>order_items(明细)</td><td>11.3 万</td><td>订单金额、商品</td></tr>
-      <tr><td>payments(支付)</td><td>10.4 万</td><td>支付方式、金额</td></tr>
+      <thead>
+        <tr>
+          <th scope="col">数据表</th>
+          <th scope="col">规模</th>
+          <th scope="col">用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>orders(订单)</td>
+          <td>9.9 万</td>
+          <td>下单时间、状态</td>
+        </tr>
+        <tr>
+          <td>customers(客户)</td>
+          <td>9.9 万</td>
+          <td>客户唯一标识、地区</td>
+        </tr>
+        <tr>
+          <td>order_items(明细)</td>
+          <td>11.3 万</td>
+          <td>订单金额、商品</td>
+        </tr>
+        <tr>
+          <td>payments(支付)</td>
+          <td>10.4 万</td>
+          <td>支付方式、金额</td>
+        </tr>
+      </tbody>
     </table>
-    <p><strong>方法</strong>:多表关联 → 按客户聚合 → 生命周期划分 → 付费价值分层 → 方法论提炼。</p>
-  </section>
+    </div>
+        <p><strong>方法</strong>:多表关联 → 按客户聚合 → 生命周期划分 → 付费价值分层 → 方法论提炼。</p>
+      </section>
 
-  <!-- ③ 方法论框架 -->
-  <section class="chart-card">
-    <h2>③ 方法论框架(5 步)</h2>
-    <p>这是作品二的核心产出——一套可复用的用户分析框架。</p>
+      <!-- ③ 方法论框架 -->
+      <section class="chart-card">
+        <h2>③ 方法论框架(5 步)</h2>
+        <p>这是作品三的核心产出——一套可复用的用户分析框架。</p>
 
-    <div class="method-step">
-      <div class="step-num">1</div>
-      <div class="step-body"><h4>数据清洗与统一</h4><p>关联订单/客户/支付多表为宽表,处理缺失与异常,统一时间字段</p></div>
-    </div>
-    <div class="method-step">
-      <div class="step-num">2</div>
-      <div class="step-body"><h4>用户生命周期划分</h4><p>按首购/末购/频次,划分 <strong>新客 / 复购 / 沉默 / 流失</strong> 四类</p></div>
-    </div>
-    <div class="method-step">
-      <div class="step-num">3</div>
-      <div class="step-body"><h4>用户价值分层</h4><p>用 <strong>RFM(消费金额 / 频次 / 近度)</strong> 定义高价值用户</p></div>
-    </div>
-    <div class="method-step">
-      <div class="step-num">4</div>
-      <div class="step-body"><h4>行为与价值关联</h4><p>找出高价值用户的行为特征(复购、品类偏好、频次)</p></div>
-    </div>
-    <div class="method-step">
-      <div class="step-num">5</div>
-      <div class="step-body"><h4>运营动作落地</h4><p>按分层给差异化策略:唤回沉默、促活新客、提升频次</p></div>
-    </div>
-  </section>
+        <div class="method-step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h3>数据清洗与统一</h3><p>关联订单/客户/支付多表为宽表,处理缺失与异常,统一时间字段</p></div>
+        </div>
+        <div class="method-step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h3>用户生命周期划分</h3><p>按首购/末购/频次,划分 <strong>新客 / 复购 / 沉默 / 流失</strong> 四类</p></div>
+        </div>
+        <div class="method-step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h3>用户价值分层</h3><p>用 <strong>RFM(消费金额 / 频次 / 近度)</strong> 定义高价值用户</p></div>
+        </div>
+        <div class="method-step">
+          <div class="step-num">4</div>
+          <div class="step-body"><h3>行为与价值关联</h3><p>找出高价值用户的行为特征(复购、品类偏好、频次)</p></div>
+        </div>
+        <div class="method-step">
+          <div class="step-num">5</div>
+          <div class="step-body"><h3>运营动作落地</h3><p>按分层给差异化策略:唤回沉默、促活新客、提升频次</p></div>
+        </div>
+      </section>
 
-  <!-- ④ 生命周期定义与验证 -->
-  <section class="chart-card">
-    <h2>④ 生命周期定义与阈值验证</h2>
-    <p>严谨的生命周期分析需先明确<strong>观察期、评估时点、判定标准</strong>,并用数据验证阈值,而非拍脑袋。</p>
+      <!-- ④ 生命周期定义与验证 -->
+      <section class="chart-card">
+        <h2>④ 生命周期定义与阈值验证</h2>
+        <p>严谨的生命周期分析需先明确<strong>观察期、评估时点、判定标准</strong>,并用数据验证阈值,而非拍脑袋。</p>
+        <div class="table-wrap">
     <table class="data-table">
-      <tr><th>要素</th><th>设定</th><th>依据</th></tr>
-      <tr><td>观察期</td><td>2016-09 ~ 2018-08</td><td>排除 2018-09 后数据停更的断崖尾巴</td></tr>
-      <tr><td>评估时点</td><td>2018-08-30</td><td>数据最后一天,视为"今天"</td></tr>
-      <tr><td>沉默阈值</td><td>90 天</td><td>复购间隔中位数 69 天,超一个周期即风险</td></tr>
-      <tr><td>流失阈值</td><td>180 天</td><td>行业惯例,需敏感性验证</td></tr>
+      <thead>
+        <tr>
+          <th scope="col">要素</th>
+          <th scope="col">设定</th>
+          <th scope="col">依据</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>观察期</td>
+          <td>2016-09 ~ 2018-08</td>
+          <td>排除 2018-09 后数据停更的断崖尾巴</td>
+        </tr>
+        <tr>
+          <td>评估时点</td>
+          <td>2018-08-30</td>
+          <td>数据最后一天,视为"今天"</td>
+        </tr>
+        <tr>
+          <td>沉默阈值</td>
+          <td>90 天</td>
+          <td>复购间隔中位数 69 天,超一个周期即风险</td>
+        </tr>
+        <tr>
+          <td>流失阈值</td>
+          <td>180 天</td>
+          <td>行业惯例,需敏感性验证</td>
+        </tr>
+      </tbody>
     </table>
-    <img src="../assets/04_repeat_interval.png" alt="复购间隔分布">
-    <div class="action-plan">
-      <div class="plan-title">阈值验证结论</div>
-      <ul>
-        <li><strong>90 天沉默有数据依据</strong>:复购间隔中位 69 天,"超一个购买周期未购"即流失风险</li>
-        <li><strong>180 天流失需谨慎</strong>:23.5% 的复购间隔超过 180 天 —— 用 180 天判流失会误判这批"隔很久仍会回来"的客户</li>
-        <li><strong>严谨做法</strong>:展示间隔分布证明阈值合理性,并可做 90/180/270 天敏感性验证</li>
-      </ul>
     </div>
-  </section>
+        <img src="../assets/04_repeat_interval.png" alt="Olist 客户复购间隔分布图" width="1483" height="730" loading="lazy" decoding="async">
+        <div class="action-plan">
+          <div class="plan-title">阈值验证结论</div>
+          <ul>
+            <li><strong>90 天沉默有数据依据</strong>:复购间隔中位 69 天,"超一个购买周期未购"即流失风险</li>
+            <li><strong>180 天流失需谨慎</strong>:23.5% 的复购间隔超过 180 天 —— 用 180 天判流失会误判这批"隔很久仍会回来"的客户</li>
+            <li><strong>严谨做法</strong>:展示间隔分布证明阈值合理性,并可做 90/180/270 天敏感性验证</li>
+          </ul>
+        </div>
+      </section>
 
-  <!-- ⑥ 关键洞察:长尾分布 -->
-  <section class="chart-card">
-    <h2>⑤ 关键洞察:96.9% 客户只买 1 单</h2>
-    <p>聚合客户后,发现订单数呈典型<strong>长尾分布</strong>:绝大部分客户只购买一次。</p>
-    <img src="../assets/01_order_count.png" alt="客户订单数分布">
-    <div class="action-plan">
-      <div class="plan-title">运营洞察</div>
-      <p><strong>平台缺乏复购粘性</strong> —— 客户来一次就走。这决定了运营的核心命题不是"拉新",而是<strong>"让客户回来再买"</strong>。</p>
-    </div>
-  </section>
+      <!-- ⑥ 关键洞察:长尾分布 -->
+      <section class="chart-card">
+        <h2>⑤ 关键洞察:96.9% 客户只买 1 单</h2>
+        <p>聚合客户后,发现订单数呈典型<strong>长尾分布</strong>:绝大部分客户只购买一次。</p>
+        <img src="../assets/01_order_count.png" alt="客户订单数分布图，显示绝大多数客户只购买一单" width="1483" height="730" loading="lazy" decoding="async">
+        <div class="action-plan">
+          <div class="plan-title">运营洞察</div>
+          <p><strong>平台缺乏复购粘性</strong> —— 客户来一次就走。这决定了运营的核心命题不是"拉新",而是<strong>"让客户回来再买"</strong>。</p>
+        </div>
+      </section>
 
-  <!-- ⑥ 消费分层 -->
-  <section class="chart-card">
-    <h2>⑥ 消费分位数 4 档分层</h2>
-    <p>按总消费分位数把客户分为 4 档,观察各档特征。</p>
-    <img src="../assets/02_value_tiers.png" alt="消费价值分层">
+      <!-- ⑥ 消费分层 -->
+      <section class="chart-card">
+        <h2>⑥ 消费分位数 4 档分层</h2>
+        <p>按总消费分位数把客户分为 4 档,观察各档特征。</p>
+        <img src="../assets/02_value_tiers.png" alt="按消费分位数划分的四档客户价值图" width="1333" height="731" loading="lazy" decoding="async">
+        <div class="table-wrap">
     <table class="data-table">
-      <tr><th>价值档</th><th>人数</th><th>平均消费</th><th>平均订单数</th></tr>
-      <tr><td>低</td><td>24,026</td><td>43.7</td><td>1.0</td></tr>
-      <tr><td>中低</td><td>24,037</td><td>83.8</td><td>1.0</td></tr>
-      <tr><td>中高</td><td>24,012</td><td>141.5</td><td>1.0</td></tr>
-      <tr><td>高</td><td>24,021</td><td>397.5</td><td>1.1</td></tr>
+      <thead>
+        <tr>
+          <th scope="col">价值档</th>
+          <th scope="col">人数</th>
+          <th scope="col">平均消费</th>
+          <th scope="col">平均订单数</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>低</td>
+          <td>24,026</td>
+          <td>43.7</td>
+          <td>1.0</td>
+        </tr>
+        <tr>
+          <td>中低</td>
+          <td>24,037</td>
+          <td>83.8</td>
+          <td>1.0</td>
+        </tr>
+        <tr>
+          <td>中高</td>
+          <td>24,012</td>
+          <td>141.5</td>
+          <td>1.0</td>
+        </tr>
+        <tr>
+          <td>高</td>
+          <td>24,021</td>
+          <td>397.5</td>
+          <td>1.1</td>
+        </tr>
+      </tbody>
     </table>
-    <div class="action-plan">
-      <div class="plan-title">关键发现</div>
-      <p><strong>各档平均订单数几乎都是 1</strong> —— 高价值客户不是靠"多买几次",而是靠"单次买很贵"。消费差距(高/低 ≈ 9 倍)全在单次金额上,不在购买次数上。</p>
     </div>
-  </section>
+        <div class="action-plan">
+          <div class="plan-title">关键发现</div>
+          <p><strong>各档平均订单数几乎都是 1</strong> —— 高价值客户不是靠"多买几次",而是靠"单次买很贵"。消费差距(高/低 ≈ 9 倍)全在单次金额上,不在购买次数上。</p>
+        </div>
+      </section>
 
-  <!-- ⑦ 复购 vs 单次 -->
-  <section class="chart-card">
-    <h2>⑦ 复购客户 vs 单次客户:价值差近 2 倍</h2>
-    <img src="../assets/03_repeat_vs_once.png" alt="复购对比单次">
-    <div class="action-plan">
-      <div class="plan-title">核心数据</div>
-      <ul>
-        <li><strong>复购客户(2,997人)平均消费 315</strong>,单次客户(93,099人)平均 161.8</li>
-        <li>复购价值是单次的 <strong>1.95 倍</strong> —— 把客户变成复购,价值接近翻倍</li>
-      </ul>
-    </div>
-  </section>
+      <!-- ⑦ 复购 vs 单次 -->
+      <section class="chart-card">
+        <h2>⑦ 复购客户 vs 单次客户:价值差近 2 倍</h2>
+        <img src="../assets/03_repeat_vs_once.png" alt="复购客户与单次客户平均消费对比图" width="1183" height="729" loading="lazy" decoding="async">
+        <div class="action-plan">
+          <div class="plan-title">核心数据</div>
+          <ul>
+            <li><strong>复购客户(2,997人)平均消费 315</strong>,单次客户(93,099人)平均 161.8</li>
+            <li>复购价值是单次的 <strong>1.95 倍</strong> —— 把客户变成复购,价值接近翻倍</li>
+          </ul>
+        </div>
+      </section>
 
-  <!-- ⑧ 高价值单次客户 -->
-  <section class="chart-card">
-    <h2>⑧ 高价值单次客户:复购转化的精准靶心</h2>
-    <p>单次客户有 93,099 人,运营资源无法全部覆盖。用消费分位数(前 20%)筛选出<strong>最值得转化的高价值单次客户</strong>。</p>
-    <div class="action-plan">
-      <div class="plan-title">精准运营对象</div>
-      <ul>
-        <li><strong>高价值单次客户:18,624 人</strong>(单次消费 ≥ 203),平均消费 <strong>433.1</strong></li>
-        <li>这批人已证明"有钱、愿意花",只是还没被运营留住 → <strong>复购转化的最佳靶心</strong></li>
-      </ul>
-    </div>
-  </section>
+      <!-- ⑧ 高价值单次客户 -->
+      <section class="chart-card">
+        <h2>⑧ 高价值单次客户:复购转化的精准靶心</h2>
+        <p>单次客户有 93,099 人,运营资源无法全部覆盖。用消费分位数(前 20%)筛选出<strong>最值得转化的高价值单次客户</strong>。</p>
+        <div class="action-plan">
+          <div class="plan-title">精准运营对象</div>
+          <ul>
+            <li><strong>高价值单次客户:18,624 人</strong>(单次消费 ≥ 203),平均消费 <strong>433.1</strong></li>
+            <li>这批人已证明"有钱、愿意花",只是还没被运营留住 → <strong>复购转化的最佳靶心</strong></li>
+          </ul>
+        </div>
+      </section>
 
-  <!-- ⑧.5 情景收益模拟 -->
-  <section class="chart-card">
-    <h2>⑧ 附:情景收益模拟</h2>
-    <p>基于已有数据,估算"把高价值单次客户转化为复购"的收益潜力(基于分析假设的<strong>情景模拟,非真实实验结果</strong>)。</p>
+      <!-- ⑧.5 情景收益模拟 -->
+      <section class="chart-card">
+        <h2>⑧ 附:情景收益模拟</h2>
+        <p>基于已有数据,估算"把高价值单次客户转化为复购"的收益潜力(基于分析假设的<strong>情景模拟,非真实实验结果</strong>)。</p>
+        <div class="table-wrap">
     <table class="data-table">
-      <tr><th>情景(复购率提升)</th><th>转化人数</th><th>增量 GMV(估)</th><th>说明</th></tr>
-      <tr><td>+1pp</td><td>约 186 人</td><td>约 2.9 万</td><td>保守情景</td></tr>
-      <tr><td>+2pp</td><td>约 372 人</td><td>约 5.7 万</td><td>基准情景</td></tr>
-      <tr><td>+3pp</td><td>约 559 人</td><td>约 8.6 万</td><td>乐观情景</td></tr>
+      <thead>
+        <tr>
+          <th scope="col">情景(复购率提升)</th>
+          <th scope="col">转化人数</th>
+          <th scope="col">增量 GMV(估)</th>
+          <th scope="col">说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>+1pp</td>
+          <td>约 186 人</td>
+          <td>约 2.9 万</td>
+          <td>保守情景</td>
+        </tr>
+        <tr>
+          <td>+2pp</td>
+          <td>约 372 人</td>
+          <td>约 5.7 万</td>
+          <td>基准情景</td>
+        </tr>
+        <tr>
+          <td>+3pp</td>
+          <td>约 559 人</td>
+          <td>约 8.6 万</td>
+          <td>乐观情景</td>
+        </tr>
+      </tbody>
     </table>
-    <div class="action-plan">
-      <div class="plan-title">测算口径</div>
-      <ul>
-        <li>基数:18,624 名高价值单次客户</li>
-        <li>每转化 1 人增量 = 复购客户均消(315)− 单次客户均消(161.8)≈ <strong>153</strong></li>
-        <li>真实效果需 A/B Test 验证,此模拟用于<strong>预估投入产出量级</strong>,不代表实际结果</li>
-      </ul>
     </div>
-  </section>
+        <div class="action-plan">
+          <div class="plan-title">测算口径</div>
+          <ul>
+            <li>基数:18,624 名高价值单次客户</li>
+            <li>每转化 1 人增量 = 复购客户均消(315)− 单次客户均消(161.8)≈ <strong>153</strong></li>
+            <li>真实效果需 A/B Test 验证,此模拟用于<strong>预估投入产出量级</strong>,不代表实际结果</li>
+          </ul>
+        </div>
+      </section>
 
-  <!-- ⑨ 运营落地方案 -->
-  <section class="chart-card">
-    <h2>⑨ 运营落地方案</h2>
-    <p>聚焦高价值单次客户,通过复购激励将其转化为复购客户。</p>
-    <div class="action-plan">
-      <div class="plan-title">复购转化策略</div>
-      <ul>
-        <li><strong>定向优惠券</strong>:向 18,624 名高价值单次客户发放复购优惠券</li>
-        <li><strong>会员等级体系</strong>:消费达门槛自动升级,绑定长期关系</li>
-        <li><strong>购买后召回</strong>:首单完成 30 天后触发二次转化(邮件/推送)</li>
-        <li><strong>品类推荐</strong>:按首购品类推荐关联商品,提高复购意愿</li>
-      </ul>
-    </div>
-    <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--color-border);">
-      <p style="margin-bottom:12px;"><strong>交付物</strong>:完整分析结果已整理为业务汇报 Excel(4 个 sheet:客户概况 / 消费分层 / 复购对比 / 运营靶心)</p>
-      <a class="btn btn-primary" href="../files/olist_business_report.xlsx" download>下载业务汇报 Excel</a>
-    </div>
-  </section>
+      <!-- ⑨ 运营落地方案 -->
+      <section class="chart-card">
+        <h2>⑨ 运营落地方案</h2>
+        <p>聚焦高价值单次客户,通过复购激励将其转化为复购客户。</p>
+        <div class="action-plan">
+          <div class="plan-title">复购转化策略</div>
+          <ul>
+            <li><strong>定向优惠券</strong>:向 18,624 名高价值单次客户发放复购优惠券</li>
+            <li><strong>会员等级体系</strong>:消费达门槛自动升级,绑定长期关系</li>
+            <li><strong>购买后召回</strong>:首单完成 30 天后触发二次转化(邮件/推送)</li>
+            <li><strong>品类推荐</strong>:按首购品类推荐关联商品,提高复购意愿</li>
+          </ul>
+        </div>
+        <div class="download-block">
+          <p class="download-lead"><strong>交付物</strong>:完整分析结果已整理为业务汇报 Excel(4 个 sheet:客户概况 / 消费分层 / 复购对比 / 运营靶心)</p>
+          <a class="btn btn-primary" href="../files/olist_business_report.xlsx" download>下载业务汇报 Excel</a>
+        </div>
+      </section>
 
-  <!-- ⑩ A/B Test 实验设计 -->
-  <section class="chart-card">
-    <h2>⑩ A/B Test 实验设计:验证策略有效性</h2>
-    <p>运营策略不能"拍脑袋发券",需用实验验证。<strong>对 18,624 名高价值单次客户</strong>设计复购优惠券 A/B Test:</p>
+      <!-- ⑩ A/B Test 实验设计 -->
+      <section class="chart-card">
+        <h2>⑩ A/B Test 实验设计:验证策略有效性</h2>
+        <p>运营策略不能"拍脑袋发券",需用实验验证。<strong>对 18,624 名高价值单次客户</strong>设计复购优惠券 A/B Test:</p>
+        <div class="table-wrap">
     <table class="data-table">
-      <tr><th>设计要素</th><th>方案</th></tr>
-      <tr><td>实验组(50%)</td><td>发放复购优惠券(满减券)</td></tr>
-      <tr><td>对照组(50%)</td><td>不干预(自然复购基线)</td></tr>
-      <tr><td>分组方式</td><td>按客户 ID 哈希随机分组,保证两组特征均衡</td></tr>
-      <tr><td>样本量</td><td>每组约 9,312 人(预期复购率 3.1%→5%,需最小样本约 5,000/组)</td></tr>
-      <tr><td>主指标</td><td>30 日复购率(实验组 vs 对照组)</td></tr>
-      <tr><td>次要指标</td><td>30 日 GMV 增量、客单价、优惠券核销率</td></tr>
-      <tr><td>成本指标</td><td>补贴成本、ROI(GMV 增量 / 补贴成本)</td></tr>
-      <tr><td>周期</td><td>14 天发放期 + 30 天观察期</td></tr>
-      <tr><td>检验方法</td><td>卡方检验(复购率)、t 检验(GMV),按消费档位分层看效果</td></tr>
-      <tr><td>放量决策</td><td>复购率提升≥30% 且 ROI≥1.5 → 全量放量;否则停止/调整</td></tr>
+      <thead>
+        <tr>
+          <th scope="col">设计要素</th>
+          <th scope="col">方案</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>实验组(50%)</td>
+          <td>发放复购优惠券(满减券)</td>
+        </tr>
+        <tr>
+          <td>对照组(50%)</td>
+          <td>不干预(自然复购基线)</td>
+        </tr>
+        <tr>
+          <td>分组方式</td>
+          <td>按客户 ID 哈希随机分组,保证两组特征均衡</td>
+        </tr>
+        <tr>
+          <td>样本量</td>
+          <td>每组约 9,312 人(预期复购率 3.1%→5%,需最小样本约 5,000/组)</td>
+        </tr>
+        <tr>
+          <td>主指标</td>
+          <td>30 日复购率(实验组 vs 对照组)</td>
+        </tr>
+        <tr>
+          <td>次要指标</td>
+          <td>30 日 GMV 增量、客单价、优惠券核销率</td>
+        </tr>
+        <tr>
+          <td>成本指标</td>
+          <td>补贴成本、ROI(GMV 增量 / 补贴成本)</td>
+        </tr>
+        <tr>
+          <td>周期</td>
+          <td>14 天发放期 + 30 天观察期</td>
+        </tr>
+        <tr>
+          <td>检验方法</td>
+          <td>卡方检验(复购率)、t 检验(GMV),按消费档位分层看效果</td>
+        </tr>
+        <tr>
+          <td>放量决策</td>
+          <td>复购率提升≥30% 且 ROI≥1.5 → 全量放量;否则停止/调整</td>
+        </tr>
+      </tbody>
     </table>
-    <div class="action-plan">
-      <div class="plan-title">为什么这是"数据运营思维"</div>
-      <p>不是"发券"就完事,而是:<strong>随机分组 → 对照组基线 → 显著性检验 → ROI 决策</strong>。用实验证明策略有效,而非想当然。</p>
     </div>
-  </section>
+        <div class="action-plan">
+          <div class="plan-title">为什么这是"数据运营思维"</div>
+          <p>不是"发券"就完事,而是:<strong>随机分组 → 对照组基线 → 显著性检验 → ROI 决策</strong>。用实验证明策略有效,而非想当然。</p>
+        </div>
+      </section>
 
-  <!-- ⑪ 方法论迁移 -->
-  <section class="chart-card">
-    <h2>⑪ 方法论迁移到游戏</h2>
-    <p>这套"客户聚合 → 分层 → 复购差异 → 精准转化"框架,与作品一(PUBG 玩家分层)同源:</p>
+      <!-- ⑪ 方法论迁移 -->
+      <section class="chart-card">
+        <h2>⑪ 方法论迁移到游戏</h2>
+        <p>这套"客户聚合 → 分层 → 复购差异 → 精准转化"框架,与作品一(PUBG 玩家分层)同源:</p>
+        <div class="table-wrap">
     <table class="data-table">
-      <tr><th>电商概念</th><th>游戏概念</th><th>运营动作</th></tr>
-      <tr><td>单次客户</td><td>低活跃/0击杀玩家</td><td>新手引导 / 首日留存</td></tr>
-      <tr><td>复购客户</td><td>高活跃/付费玩家</td><td>重点维护 / 付费激励</td></tr>
-      <tr><td>高价值单次</td><td>高潜力玩家</td><td>潜力识别 / 定向培养</td></tr>
+      <thead>
+        <tr>
+          <th scope="col">电商概念</th>
+          <th scope="col">游戏概念</th>
+          <th scope="col">运营动作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>单次客户</td>
+          <td>低活跃/0击杀玩家</td>
+          <td>新手引导 / 首日留存</td>
+        </tr>
+        <tr>
+          <td>复购客户</td>
+          <td>高活跃/付费玩家</td>
+          <td>重点维护 / 付费激励</td>
+        </tr>
+        <tr>
+          <td>高价值单次</td>
+          <td>高潜力玩家</td>
+          <td>潜力识别 / 定向培养</td>
+        </tr>
+      </tbody>
     </table>
-    <div class="action-plan">
-      <div class="plan-title">能力证明</div>
-      <p><strong>"一套通用的用户分层框架,能迁移到任何产品"</strong> —— 作品一(游戏)和作品二(电商)用同一套方法论落地,证明可迁移性。</p>
     </div>
-  </section>
-
-</div>
-
-<footer>张君杰 · 数据运营作品集 · 作品二 · 数据源:Kaggle Olist</footer>
-
-<!-- MoltenMetal 背景:ogl 本地化,不依赖 CDN -->
-<script type="importmap">
-{
-  "imports": {
-    "ogl": "../js/ogl/index.js"
-  }
-}
-</script>
-<script type="module">
-  import { initMolten } from '../js/molten-init.js';
-  initMolten();
-</script>
-
+        <div class="action-plan">
+          <div class="plan-title">能力证明</div>
+          <p><strong>"一套通用的用户分层框架,能迁移到任何产品"</strong> —— 作品一(游戏)和作品三(电商)用同一套方法论落地,证明可迁移性。</p>
+        </div>
+      </section>
+  </main>
+  <footer class="site-footer" aria-label="页脚">
+    <p>张君杰 · 数据运营作品集 · 作品三 · 数据源:Kaggle Olist</p>
+  </footer>
+  <script type="module" src="../js/site.js"></script>
 </body>
 </html>

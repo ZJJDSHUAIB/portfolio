@@ -1,7 +1,7 @@
 /**
  * MoltenMetal —— ES Module 版熔岩金属 WebGL 背景
  * =================================================
- * 依赖 ogl(通过 importmap 引入)。
+ * 依赖本地 vendored ogl 模块,通过相对路径直接导入。
  *
  * 用法:
  *   import { MoltenMetal } from './js/molten-metal.js';
@@ -9,7 +9,10 @@
  *   mm.setOptions({ speed: 0.5, ... });   // 更新参数
  *   mm.destroy();                          // 销毁
  */
-import { Renderer, Program, Mesh, Triangle } from 'ogl';
+import { Renderer } from './ogl/core/Renderer.js';
+import { Program } from './ogl/core/Program.js';
+import { Mesh } from './ogl/core/Mesh.js';
+import { Triangle } from './ogl/extras/Triangle.js';
 
 const hexToRgb = (hex) => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -167,6 +170,8 @@ export class MoltenMetal {
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     canvas.style.display = 'block';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.setAttribute('role', 'presentation');
     this.canvasHost.appendChild(canvas);
 
     this.geometry = new Triangle(gl);
@@ -325,12 +330,14 @@ export class MoltenMetal {
     this.ro.disconnect();
     this.io.disconnect();
     document.removeEventListener('visibilitychange', this.onVisibility);
-    this.container.removeEventListener('mousemove', this.handleMouseMove);
-    this.container.removeEventListener('mouseleave', this.handleMouseLeave);
     try {
       const canvas = this.renderer.gl.canvas;
-      if (canvas && this.canvasHost.contains(canvas)) {
-        this.canvasHost.removeChild(canvas);
+      if (canvas) {
+        canvas.removeEventListener('mousemove', this.handleMouseMove);
+        canvas.removeEventListener('mouseleave', this.handleMouseLeave);
+        if (this.canvasHost.contains(canvas)) {
+          this.canvasHost.removeChild(canvas);
+        }
       }
     } catch (e) {}
     try {
