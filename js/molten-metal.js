@@ -9,7 +9,10 @@
  *   mm.setOptions({ speed: 0.5, ... });   // 更新参数
  *   mm.destroy();                          // 销毁
  */
-import { Renderer, Program, Mesh, Triangle } from 'ogl';
+import { Renderer } from './ogl/core/Renderer.js';
+import { Program } from './ogl/core/Program.js';
+import { Mesh } from './ogl/core/Mesh.js';
+import { Triangle } from './ogl/extras/Triangle.js';
 
 const hexToRgb = (hex) => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -167,6 +170,8 @@ export class MoltenMetal {
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     canvas.style.display = 'block';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.setAttribute('role', 'presentation');
     this.canvasHost.appendChild(canvas);
 
     this.geometry = new Triangle(gl);

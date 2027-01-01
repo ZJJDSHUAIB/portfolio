@@ -9,6 +9,10 @@ __pycache__/
 *.ipynb
 jupyter.log
 
+# Node
+node_modules/
+npm-debug.log*
+
 # 系统文件
 Thumbs.db
 .DS_Store

@@ -14,6 +14,8 @@
 
 点击上方链接查看完整作品集(含全部图表与交互页面)。本仓库为作品集源码 + 分析脚本。
 
+GitHub Pages 从 `main` 分支根目录发布。仓库根目录中的 `index.html`、`works/`、`css/`、`js/`、`assets/` 与 `files/` 即为线上站点文件。
+
 ---
 
 ## 项目一览
@@ -45,6 +47,36 @@
 **安徽创意悦动文化传媒(本地生活)· 用户运营实习**
 - 沉默用户高价值召回:RFM 圈选 4.2 万流失客群,AB 实验回流率 17.9%(对照组 9.1%),GMV 45 万,ROI 1:1.6
 - 新用户首单留存优化:Push 文案 AB 测试点击率 +44%,新客次日留存 31%→38%
+
+---
+
+## 本地开发
+
+需要 Node.js 18+ 与 Python 3。
+
+```bash
+npm install
+npm run build    # 由 src/ 生成根目录静态页面
+npm run check    # 构建 + 链接/内容/HTML 校验
+npm run serve    # http://localhost:4173
+```
+
+页面源文件在 `src/pages/`,共用的页头、导航、Hero 与页脚在 `src/partials/`。修改内容后请运行 `npm run build`,并提交生成后的根目录 HTML,以便 GitHub Pages 继续从 `main` `/` 发布。
+
+---
+
+## 仓库结构
+
+```
+src/                 页面源文件与共用布局
+index.html, works/   GitHub Pages 发布用静态页面
+css/                 Halo 设计系统与作品集样式
+js/                  站点交互与 MoltenMetal 背景
+assets/              图表与站点图标
+files/               可下载交付物
+scripts/             公开数据集分析脚本
+tools/               构建与校验脚本
+```
 
 ---
 
